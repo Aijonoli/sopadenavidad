@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belén - Sopa de Letras de Navidad</title>
+
+  <!-- Tipografías clásicas y caligráficas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       VARIABLES DE DISEÑO Y PALETA NAVIDEÑA EN MADERA Y ORO
+       ========================================================= */
+    :root {
+      --bg-deep: #140d08;
+      --bg-mid: #24160d;
+      --wood-dark: #3b2313;
+      --wood-mid: #5c381f;
+      --wood-light: #7c4d2b;
+      --wood-border: #2a170b;
+      --tile-bg: #f6ecd7;
+      --tile-bg-alt: #efe0c1;
+      --tile-ink: #341f11;
+      --gold-light: #fff3b0;
+      --gold-main: #e2b64e;
+      --gold-deep: #b07d24;
+      --cream-text: #f7ebd2;
+      --cream-muted: #d6c29f;
+      --font-classic: 'Cinzel', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-calligraphy: 'Great Vibes', 'Dancing Script', cursive;
+      --font-script: 'Dancing Script', Georgia, cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 15%, #2d1c11 0%, #190f09 55%, #0e0805 100%);
+      color: var(--cream-text);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       FONDO ESTRELLADO SUTIL
+       ========================================================= */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8d6 0%, rgba(226, 182, 78, 0.35) 60%, transparent 100%);
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0.25;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scale(1.25);
+      }
+    }
+
+    /* =========================================================
+       CONTENEDOR PRINCIPAL
+       ========================================================= */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 24px) 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Encabezado */
+    .header {
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .star-emblem {
+      font-size: 1.5rem;
+      color: var(--gold-main);
+      text-shadow: 0 0 14px rgba(226, 182, 78, 0.65);
+      margin-bottom: 4px;
+      letter-spacing: 6px;
+    }
+
+    .title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.45rem, 3.6vw, 2.15rem);
+      line-height: 1.25;
+      color: var(--cream-text);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      margin-bottom: 14px;
+    }
+
+    /* Barra de estado: contador y botón de música */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 18px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(92, 56, 31, 0.75), rgba(52, 31, 17, 0.9));
+      border: 1px solid rgba(226, 182, 78, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.2), 0 4px 14px rgba(0, 0, 0, 0.4);
+      font-family: var(--font-classic);
+      font-size: clamp(0.82rem, 2.2vw, 0.95rem);
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #6e4526, #422714);
+      border: 1px solid rgba(226, 182, 78, 0.55);
+      color: var(--cream-text);
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2.3vw, 1.05rem);
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.25), 0 4px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .music-btn:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 16px rgba(226, 182, 78, 0.35), 0 4px 14px rgba(0, 0, 0, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .music-btn:active {
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       TABLERO DE MADERA ARTESANAL (12x12)
+       ========================================================= */
+    .wooden-board {
+      position: relative;
+      width: min(94vw, 590px);
+      padding: clamp(14px, 3vw, 26px);
+      border-radius: 22px;
+      /* Textura de madera noble con vetas sutiles */
+      background-color: var(--wood-mid);
+      background-image:
+        repeating-linear-gradient(
+          8deg,
+          rgba(255, 224, 178, 0.03) 0px,
+          rgba(255, 224, 178, 0.03) 2px,
+          rgba(22, 11, 5, 0.06) 2px,
+          rgba(22, 11, 5, 0.06) 7px
+        ),
+        radial-gradient(ellipse at 25% 15%, rgba(164, 108, 58, 0.38), transparent 60%),
+        linear-gradient(145deg, #6b4224 0%, #4d2d17 48%, #341d0e 100%);
+      border: 3px solid #261409;
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(226, 182, 78, 0.35),
+        inset 0 2px 3px rgba(255, 232, 185, 0.24),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Marco interior tallado */
+    .board-inner {
+      position: relative;
+      padding: clamp(8px, 1.8vw, 14px);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #2b180c 0%, #3a2212 100%);
+      border: 1px solid rgba(226, 182, 78, 0.32);
+      box-shadow:
+        inset 0 4px 14px rgba(0, 0, 0, 0.75),
+        0 1px 0 rgba(255, 232, 185, 0.14);
+    }
+
+    /* Remaches decorativos de latón en las cuatro esquinas */
+    .corner-pin {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff4c2, #c99635 60%, #6d4b12 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+    }
+    .pin-tl { top: 8px; left: 8px; }
+    .pin-tr { top: 8px; right: 8px; }
+    .pin-bl { bottom: 8px; left: 8px; }
+    .pin-br { bottom: 8px; right: 8px; }
+
+    /* Cuadrícula 12x12 */
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(3px, 0.7vw, 6px);
+      width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* Fichas de marfil/madera clara con letras clásicas */
+    .cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: clamp(5px, 1vw, 8px);
+      background: linear-gradient(155deg, var(--tile-bg) 0%, var(--tile-bg-alt) 100%);
+      color: var(--tile-ink);
+      font-family: var(--font-classic);
+      font-weight: 700;
+      font-size: clamp(0.76rem, 2.7vw, 1.24rem);
+      line-height: 1;
+      cursor: pointer;
+      border: 1px solid rgba(112, 74, 38, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -2px 2px rgba(90, 56, 26, 0.2),
+        0 2px 3px rgba(0, 0, 0, 0.38);
+      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.2s ease, color 0.18s ease;
+    }
+
+    .cell:hover {
+      filter: brightness(1.04);
+    }
+
+    /* Selección activa mientras se arrastra */
+    .cell.selected {
+      background: linear-gradient(155deg, #ffe88f 0%, #e0ab39 100%);
+      color: #241307;
+      border-color: #fff3b0;
+      transform: scale(1.06);
+      z-index: 2;
+      box-shadow:
+        0 0 12px rgba(255, 217, 102, 0.85),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Palabras encontradas: iluminadas en dorado cálido */
+    .cell.found {
+      background: linear-gradient(155deg, #fff5be 0%, #f1c14d 58%, #d69828 100%);
+      color: #2c1707;
+      border-color: #fff6c9;
+      box-shadow:
+        0 0 12px rgba(255, 210, 90, 0.72),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    /* Si una celda ya encontrada forma parte de una nueva selección */
+    .cell.found.selected {
+      background: linear-gradient(155deg, #fffbe0 0%, #ffd257 100%);
+      transform: scale(1.06);
+      box-shadow: 0 0 16px rgba(255, 234, 140, 0.95);
+    }
+
+    @keyframes foundPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .cell.just-found {
+      animation: foundPop 0.42s ease;
+    }
+
+    /* =========================================================
+       CINTA DE PERSONAJES DESCUBIERTOS (13 ESTRELLAS)
+       ========================================================= */
+    .discovered-section {
+      width: min(94vw, 620px);
+      text-align: center;
+    }
+
+    .helper-hint {
+      font-size: clamp(0.9rem, 2.2vw, 1.02rem);
+      color: var(--cream-muted);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .badges-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .badge-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(58, 35, 19, 0.65);
+      border: 1px dashed rgba(226, 182, 78, 0.32);
+      color: rgba(226, 182, 78, 0.45);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.35s ease;
+    }
+
+    .badge-slot.revealed {
+      background: linear-gradient(180deg, rgba(226, 182, 78, 0.25), rgba(132, 86, 26, 0.45));
+      border: 1px solid rgba(255, 232, 150, 0.7);
+      color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(226, 182, 78, 0.28);
+      padding: 0 13px;
+    }
+
+    /* =========================================================
+       PANTALLA FINAL DE FELICITACIÓN (OVERLAY)
+       ========================================================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 28px);
+      background: radial-gradient(circle at 50% 30%, rgba(58, 34, 15, 0.92), rgba(14, 8, 5, 0.97));
+      backdrop-filter: blur(6px);
+      overflow-y: auto;
+    }
+
+    .overlay.visible {
+      display: flex;
+      animation: fadeInOverlay 0.7s ease forwards;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Partículas doradas cayendo suavemente */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 51;
+    }
+
+    .sparkle {
+      position: absolute;
+      top: -16px;
+      color: #ffe899;
+      text-shadow: 0 0 8px rgba(255, 215, 100, 0.9);
+      animation: fallSparkle var(--fall-dur, 7s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+      opacity: 0.85;
+    }
+
+    @keyframes fallSparkle {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(105vh) translateX(var(--drift, 24px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Tarjeta navideña final */
+    .card-modal {
+      position: relative;
+      z-index: 52;
+      width: min(94vw, 720px);
+      padding: clamp(18px, 3.5vw, 32px);
+      border-radius: 24px;
+      background: linear-gradient(160deg, #3c2313 0%, #24140a 60%, #190d06 100%);
+      border: 2px solid rgba(235, 193, 95, 0.7);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(226, 182, 78, 0.25),
+        inset 0 1px 0 rgba(255, 243, 176, 0.35);
+      text-align: center;
+      animation: cardRise 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    }
+
+    @keyframes cardRise {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Marco dorado para Portal.png */
+    .portal-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      padding: 8px;
+      background: linear-gradient(135deg, #f5d376 0%, #a56f1c 45%, #ffe9a3 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      margin-bottom: 18px;
+    }
+
+    .portal-img {
+      display: block;
+      width: 100%;
+      max-height: 52vh;
+      object-fit: cover;
+      border-radius: 11px;
+      background: #1a1009;
+    }
+
+    /* Fallback discreto si Portal.png no está en la misma carpeta */
+    .img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 28px 18px;
+      border-radius: 11px;
+      background: radial-gradient(circle at 50% 30%, #2c233a, #17101f);
+      color: var(--cream-text);
+    }
+
+    .img-fallback.active {
+      display: flex;
+    }
+
+    .img-fallback p {
+      font-size: 0.98rem;
+      color: var(--cream-muted);
+      max-width: 420px;
+    }
+
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e2b64e, #b07d24);
+      color: #211206;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Textos caligráficos de felicitación */
+    .greeting-main {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: #fff4c4;
+      text-shadow:
+        0 2px 12px rgba(226, 182, 78, 0.55),
+        0 4px 18px rgba(0, 0, 0, 0.8);
+      margin-bottom: 6px;
+    }
+
+    .greeting-signature {
+      font-family: var(--font-script);
+      font-size: clamp(1.5rem, 4.2vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold-main);
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      margin-bottom: 18px;
+    }
+
+    .replay-btn {
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(255, 243, 176, 0.1);
+      border: 1px solid rgba(226, 182, 78, 0.5);
+      color: var(--cream-text);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(226, 182, 78, 0.22);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Estrellas sutiles en el cielo de fondo -->
+  <div class="stars-layer" id="starsLayer" aria-hidden="true"></div>
+
+  <main class="page-wrap">
+    <header class="header">
+      <div class="star-emblem" aria-hidden="true">✦ ★ ✦</div>
+      <h1 class="title">Ayúdanos a encontrar a los personajes de nuestro belén de este año...</h1>
+
+      <div class="controls-bar">
+        <div class="counter-pill" id="counter" aria-live="polite">
+          Personajes encontrados: 0 / 13
+        </div>
+        <button type="button" class="music-btn" id="musicToggle" aria-pressed="true">
+          🎵 Música: Noche de Paz
+        </button>
+      </div>
+    </header>
+
+    <!-- Tablero de madera 12x12 -->
+    <section class="wooden-board" aria-label="Sopa de letras del belén">
+      <span class="corner-pin pin-tl" aria-hidden="true"></span>
+      <span class="corner-pin pin-tr" aria-hidden="true"></span>
+      <span class="corner-pin pin-bl" aria-hidden="true"></span>
+      <span class="corner-pin pin-br" aria-hidden="true"></span>
+
+      <div class="board-inner">
+        <div id="grid" role="grid" aria-label="Cuadrícula de 12 por 12 letras"></div>
+      </div>
+    </section>
+
+    <!-- Cinta de 13 estrellas que se revelan al encontrar cada personaje -->
+    <section class="discovered-section" aria-label="Personajes descubiertos">
+      <p class="helper-hint">Desliza el dedo o el ratón en horizontal, vertical o diagonal para señalar cada nombre.</p>
+      <div class="badges-ribbon" id="badgesRibbon"></div>
+    </section>
+  </main>
+
+  <!-- Pantalla final de felicitación navideña -->
+  <div class="overlay" id="victoryOverlay" role="dialog" aria-modal="true" aria-labelledby="greetingTitle">
+    <div class="sparkles-layer" id="sparklesLayer" aria-hidden="true"></div>
+
+    <div class="card-modal">
+      <div class="portal-frame">
+        <img
+          src="Portal.png"
+          alt="Nuestro Belén"
+          class="portal-img"
+          id="portalImg"
+        />
+        <div class="img-fallback" id="imgFallback">
+          <div style="font-size: 2.6rem;">🌟</div>
+          <p>
+            No se encontró <strong>Portal.png</strong> en la misma carpeta. Si estás viendo una vista previa, puedes seleccionarla ahora desde tu equipo:
+          </p>
+          <label class="file-btn">
+            Cargar imagen Portal.png
+            <input type="file" id="portalFileInput" accept="image/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <h2 class="greeting-main" id="greetingTitle">¡Lo conseguiste! ¡Feliz Navidad!</h2>
+      <p class="greeting-signature">Aijón Oliva</p>
+
+      <button type="button" class="replay-btn" id="replayBtn">Volver a jugar</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONFIGURACIÓN DE PERSONAJES Y CONSTANTES DEL TABLERO
+       ========================================================================= */
+    const GRID_SIZE = 12;
+
+    // Los 13 personajes del belén: clave sin tildes para la cuadrícula y nombre oficial para mostrar al descubrirlo
+    const CHARACTERS = [
+      { key: 'JESUS', label: 'Jesús' },
+      { key: 'MARIA', label: 'María' },
+      { key: 'JOSE', label: 'José' },
+      { key: 'BUEY', label: 'Buey' },
+      { key: 'MULA', label: 'Mula' },
+      { key: 'ANGEL', label: 'Ángel' },
+      { key: 'PASTOR', label: 'Pastor' },
+      { key: 'OVEJA', label: 'Oveja' },
+      { key: 'MELCHOR', label: 'Melchor' },
+      { key: 'GASPAR', label: 'Gaspar' },
+      { key: 'BALTASAR', label: 'Baltasar' },
+      { key: 'CAMELLOS', label: 'Camellos' },
+      { key: 'CAGANER', label: 'Caganer' }
+    ];
+
+    const LABEL_BY_KEY = Object.fromEntries(CHARACTERS.map((c) => [c.key, c.label]));
+
+    // Direcciones permitidas únicamente: horizontal izq->der, vertical arriba->abajo,
+    // diagonal abajo-derecha y diagonal arriba-derecha (NINGUNA de derecha a izquierda).
+    const ALLOWED_DIRECTIONS = [
+      { dr: 0, dc: 1 },   // Horizontal (izquierda -> derecha)
+      { dr: 1, dc: 0 },   // Vertical (arriba -> abajo)
+      { dr: 1, dc: 1 },   // Diagonal descendente (izquierda -> derecha)
+      { dr: -1, dc: 1 }   // Diagonal ascendente (izquierda -> derecha)
+    ];
+
+    const FILL_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    /* =========================================================================
+       2. ESTADO DEL JUEGO Y REFERENCIAS AL DOM
+       ========================================================================= */
+    const gridEl = document.getElementById('grid');
+    const counterEl = document.getElementById('counter');
+    const badgesRibbonEl = document.getElementById('badgesRibbon');
+    const victoryOverlayEl = document.getElementById('victoryOverlay');
+    const sparklesLayerEl = document.getElementById('sparklesLayer');
+    const musicToggleEl = document.getElementById('musicToggle');
+    const replayBtnEl = document.getElementById('replayBtn');
+    const portalImgEl = document.getElementById('portalImg');
+    const imgFallbackEl = document.getElementById('imgFallback');
+    const portalFileInputEl = document.getElementById('portalFileInput');
+
+    let board = [];
+    let cellElements = []; // Matriz 12x12 de elementos DOM
+    let foundWords = new Set();
+    let foundOrder = [];
+    let isDragging = false;
+    let startCell = null;
+    let currentSelection = [];
+
+    /* =========================================================================
+       3. ESTRELLAS DE FONDO Y FALLBACK DE IMAGEN
+       ========================================================================= */
+    function createBackgroundStars() {
+      const starsLayer = document.getElementById('starsLayer');
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'star-dot';
+        const size = (Math.random() * 2.6 + 1.4).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        dot.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        dot.style.setProperty('--dur', `${(Math.random() * 3.5 + 2.8).toFixed(2)}s`);
+        dot.style.setProperty('--delay', `${(Math.random() * 4).toFixed(2)}s`);
+        starsLayer.appendChild(dot);
+      }
+    }
+
+    // Fallback elegante si Portal.png no está disponible en la misma carpeta
+    portalImgEl.addEventListener('error', () => {
+      portalImgEl.style.display = 'none';
+      imgFallbackEl.classList.add('active');
+    });
+
+    portalFileInputEl.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      portalImgEl.src = objectUrl;
+      portalImgEl.style.display = 'block';
+      imgFallbackEl.classList.remove('active');
+    });
+
+    /* =========================================================================
+       4. GENERADOR DE SOPA DE LETRAS 12x12 (100% GARANTIZADO)
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function tryGenerateBoard() {
+      const grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(''));
+      // Ordenar de más larga a más corta para maximizar el éxito en 12x12
+      const sortedWords = [...CHARACTERS].map((c) => c.key).sort((a, b) => b.length - a.length);
+
+      for (const word of sortedWords) {
+        let placed = false;
+
+        // Probar hasta 400 ubicaciones aleatorias, favoreciendo cruces válidos
+        for (let attempt = 0; attempt < 400; attempt++) {
+          const dir = ALLOWED_DIRECTIONS[Math.floor(Math.random() * ALLOWED_DIRECTIONS.length)];
+          const startR = Math.floor(Math.random() * GRID_SIZE);
+          const startC = Math.floor(Math.random() * GRID_SIZE);
+
+          const endR = startR + dir.dr * (word.length - 1);
+          const endC = startC + dir.dc * (word.length - 1);
+
+          if (endR < 0 || endR >= GRID_SIZE || endC < 0 || endC >= GRID_SIZE) {
+            continue;
+          }
+
+          let fits = true;
+          for (let i = 0; i < word.length; i++) {
+            const r = startR + dir.dr * i;
+            const c = startC + dir.dc * i;
+            if (grid[r][c] !== '' && grid[r][c] !== word[i]) {
+              fits = false;
+              break;
+            }
+          }
+
+          if (fits) {
+            for (let i = 0; i < word.length; i++) {
+              grid[startR + dir.dr * i][startC + dir.dc * i] = word[i];
+            }
+            placed = true;
+            break;
+          }
+        }
+
+        // Si no cupo aleatoriamente, hacer barrido exhaustivo barajado
+        if (!placed) {
+          const dirs = shuffleArray(ALLOWED_DIRECTIONS);
+          outer: for (const dir of dirs) {
+            const rows = shuffleArray([...Array(GRID_SIZE).keys()]);
+            const cols = shuffleArray([...Array(GRID_SIZE).keys()]);
+            for (const r of rows) {
+              for (const c of cols) {
+                const endR = r + dir.dr * (word.length - 1);
+                const endC = c + dir.dc * (word.length - 1);
+                if (endR < 0 || endR >= GRID_SIZE || endC < 0 || endC >= GRID_SIZE) continue;
+                let fits = true;
+                for (let i = 0; i < word.length; i++) {
+                  const nr = r + dir.dr * i;
+                  const nc = c + dir.dc * i;
+                  if (grid[nr][nc] !== '' && grid[nr][nc] !== word[i]) {
+                    fits = false;
+                    break;
+                  }
+                }
+                if (fits) {
+                  for (let i = 0; i < word.length; i++) {
+                    grid[r + dir.dr * i][c + dir.dc * i] = word[i];
+                  }
+                  placed = true;
+                  break outer;
+                }
+              }
+            }
+          }
+        }
+
+        if (!placed) return null;
+      }
+
+      // Rellenar celdas vacías con letras aleatorias
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (grid[r][c] === '') {
+            grid[r][c] = FILL_LETTERS[Math.floor(Math.random() * FILL_LETTERS.length)];
+          }
+        }
+      }
+
+      return grid;
+    }
+
+    function generateGuaranteedBoard() {
+      for (let retries = 0; retries < 200; retries++) {
+        const result = tryGenerateBoard();
+        if (result) return result;
+      }
+      throw new Error('No se pudo generar el tablero.');
+    }
+
+    /* =========================================================================
+       5. RENDERIZADO DEL TABLERO Y CINTA DE PERSONAJES
+       ========================================================================= */
+    function renderBoard() {
+      gridEl.innerHTML = '';
+      cellElements = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.textContent = board[r][c];
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          cell.setAttribute('role', 'gridcell');
+          gridEl.appendChild(cell);
+          cellElements[r][c] = cell;
+        }
+      }
+    }
+
+    function renderBadgesRibbon() {
+      badgesRibbonEl.innerHTML = '';
+      for (let i = 0; i < CHARACTERS.length; i++) {
+        const slot = document.createElement('span');
+        slot.className = 'badge-slot';
+        if (i < foundOrder.length) {
+          slot.classList.add('revealed');
+          slot.textContent = `★ ${LABEL_BY_KEY[foundOrder[i]]}`;
+        } else {
+          slot.textContent = '☆';
+          slot.setAttribute('aria-label', 'Personaje por descubrir');
+        }
+        badgesRibbonEl.appendChild(slot);
+      }
+    }
+
+    function updateCounter() {
+      counterEl.textContent = `Personajes encontrados: ${foundWords.size} / ${CHARACTERS.length}`;
+    }
+
+    /* =========================================================================
+       6. INTERACCIÓN SUAVE CON RATÓN Y PANTALLA TÁCTIL
+       ========================================================================= */
+    function clearSelection() {
+      currentSelection.forEach((cell) => cell.classList.remove('selected'));
+      currentSelection = [];
+    }
+
+    // Calcula una línea recta estricta (horizontal, vertical o diagonal a 45°) entre inicio y destino
+    function getLineCells(r1, c1, r2, c2) {
+      const dr = r2 - r1;
+      const dc = c2 - c1;
+      const absDr = Math.abs(dr);
+      const absDc = Math.abs(dc);
+
+      if (dr === 0 && dc === 0) {
+        return [cellElements[r1][c1]];
+      }
+
+      let stepR = 0;
+      let stepC = 0;
+      let steps = 0;
+
+      // Ajustar al eje más cercano (horizontal, vertical o diagonal 45°)
+      if (absDr === 0) {
+        stepC = Math.sign(dc);
+        steps = absDc;
+      } else if (absDc === 0) {
+        stepR = Math.sign(dr);
+        steps = absDr;
+      } else if (absDr === absDc) {
+        stepR = Math.sign(dr);
+        stepC = Math.sign(dc);
+        steps = absDr;
+      } else {
+        // Snapping suave hacia la dirección recta más próxima
+        const angle = Math.atan2(dr, dc);
+        const snapped = Math.round(angle / (Math.PI / 4)) * (Math.PI / 4);
+        stepR = Math.round(Math.sin(snapped));
+        stepC = Math.round(Math.cos(snapped));
+        steps = Math.max(absDr, absDc);
+      }
+
+      const line = [];
+      for (let i = 0; i <= steps; i++) {
+        const nr = r1 + stepR * i;
+        const nc = c1 + stepC * i;
+        if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE) break;
+        line.push(cellElements[nr][nc]);
+      }
+      return line;
+    }
+
+    function selectToCell(targetCell) {
+      if (!startCell || !targetCell) return;
+      clearSelection();
+      const r1 = Number(startCell.dataset.r);
+      const c1 = Number(startCell.dataset.c);
+      const r2 = Number(targetCell.dataset.r);
+      const c2 = Number(targetCell.dataset.c);
+
+      currentSelection = getLineCells(r1, c1, r2, c2);
+      currentSelection.forEach((cell) => cell.classList.add('selected'));
+    }
+
+    gridEl.addEventListener('pointerdown', (e) => {
+      const cell = e.target.closest('.cell');
+      if (!cell) return;
+      e.preventDefault();
+      ensureMusicStarted();
+
+      isDragging = true;
+      startCell = cell;
+      clearSelection();
+      currentSelection = [cell];
+      cell.classList.add('selected');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging || !startCell) return;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const cell = el && el.closest ? el.closest('.cell') : null;
+      if (cell) {
+        selectToCell(cell);
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+
+      if (currentSelection.length >= 3) {
+        const forward = currentSelection.map((c) => c.textContent).join('');
+        const backward = [...forward].reverse().join('');
+
+        const matchedKey = CHARACTERS.find(
+          (ch) => (ch.key === forward || ch.key === backward) && !foundWords.has(ch.key)
+        )?.key;
+
+        if (matchedKey) {
+          foundWords.add(matchedKey);
+          foundOrder.push(matchedKey);
+
+          currentSelection.forEach((cell) => {
+            cell.classList.remove('selected');
+            cell.classList.add('found', 'just-found');
+            setTimeout(() => cell.classList.remove('just-found'), 450);
+          });
+
+          currentSelection = [];
+          updateCounter();
+          renderBadgesRibbon();
+          playFoundChime();
+
+          if (foundWords.size === CHARACTERS.length) {
+            setTimeout(showVictoryOverlay, 550);
+          }
+        } else {
+          clearSelection();
+        }
+      } else {
+        clearSelection();
+      }
+
+      startCell = null;
+    });
+
+    /* =========================================================================
+       7. PANTALLA DE VICTORIA Y PARTÍCULAS DORADAS
+       ========================================================================= */
+    function launchSparkles() {
+      sparklesLayerEl.innerHTML = '';
+      const symbols = ['✦', '✧', '★', '❄', '•'];
+      for (let i = 0; i < 36; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'sparkle';
+        sp.textContent = symbols[i % symbols.length];
+        sp.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        sp.style.fontSize = `${(Math.random() * 12 + 10).toFixed(0)}px`;
+        sp.style.setProperty('--fall-dur', `${(Math.random() * 5 + 5).toFixed(2)}s`);
+        sp.style.setProperty('--fall-delay', `${(Math.random() * 4).toFixed(2)}s`);
+        sp.style.setProperty('--drift', `${(Math.random() * 60 - 30).toFixed(0)}px`);
+        sparklesLayerEl.appendChild(sp);
+      }
+    }
+
+    function showVictoryOverlay() {
+      launchSparkles();
+      victoryOverlayEl.classList.add('visible');
+      playVictoryFanfare();
+    }
+
+    function resetGame() {
+      victoryOverlayEl.classList.remove('visible');
+      sparklesLayerEl.innerHTML = '';
+      foundWords.clear();
+      foundOrder = [];
+      clearSelection();
+      board = generateGuaranteedBoard();
+      renderBoard();
+      renderBadgesRibbon();
+      updateCounter();
+    }
+
+    replayBtnEl.addEventListener('click', resetGame);
+
+    /* =========================================================================
+       8. MÚSICA DE FONDO: "NOCHE DE PAZ" ("SILENT NIGHT") EN WEB AUDIO API
+       Arreglo tranquilo en Do mayor (compás de 6/8, 0.28s por corchea)
+       Melodía tipo celesta/caja de música + arpegios suaves de arpa en bucle
+       ========================================================================= */
+    let audioCtx = null;
+    let masterGain = null;
+    let musicEnabled = true;
+    let musicStarted = false;
+    let loopTimer = null;
+    let currentEighth = 0;
+
+    const EIGHTH_DURATION = 0.28; // Segundos por corchea (tempo sereno en 6/8)
+
+    // Frecuencias de notas (Hz)
+    const NOTE = {
+      F2: 87.31, G2: 98.00,
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+    };
+
+    // Acordes arpegiados de arpa para los 6 pulsos de corchea de cada compás
+    const HARP_PATTERNS = {
+      C:  ['C3', 'G3', 'C4', 'E4', 'C4', 'G3'],
+      G7: ['G2', 'D3', 'F3', 'B3', 'F3', 'D3'],
+      F:  ['F2', 'C3', 'F3', 'A3', 'F3', 'C3'],
+      REST: [null, null, null, null, null, null]
+    };
+
+    // Secuencia de acordes por compás (24 compases en 6/8)
+    const BAR_CHORDS = [
+      'C', 'C',       // Compases 1-2
+      'C', 'C',       // Compases 3-4
+      'G7', 'G7',     // Compases 5-6
+      'C', 'C',       // Compases 7-8
+      'F', 'F',       // Compases 9-10
+      'C', 'C',       // Compases 11-12
+      'F', 'F',       // Compases 13-14
+      'C', 'C',       // Compases 15-16
+      'G7', 'G7',     // Compases 17-18
+      'C', 'C',       // Compases 19-20
+      'C', 'G7',      // Compases 21-22
+      'C', 'REST'     // Compases 23-24
+    ];
+
+    // Melodía exacta de "Noche de Paz" en Do mayor: [nota, duración en corcheas]
+    const SILENT_NIGHT_MELODY = [
+      // Compás 1-2 (C)
+      ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6],
+      // Compás 3-4 (C)
+      ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6],
+      // Compás 5-6 (G7)
+      ['D5', 4], ['D5', 2], ['B4', 6],
+      // Compás 7-8 (C)
+      ['C5', 4], ['C5', 2], ['G4', 6],
+      // Compás 9-10 (F)
+      ['A4', 4], ['A4', 2], ['C5', 3], ['B4', 1], ['A4', 2],
+      // Compás 11-12 (C)
+      ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6],
+      // Compás 13-14 (F)
+      ['A4', 4], ['A4', 2], ['C5', 3], ['B4', 1], ['A4', 2],
+      // Compás 15-16 (C)
+      ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6],
+      // Compás 17-18 (G7)
+      ['D5', 4], ['D5', 2], ['F5', 3], ['D5', 1], ['B4', 2],
+      // Compás 19-20 (C)
+      ['C5', 6], ['E5', 6],
+      // Compás 21-22 (C -> G7)
+      ['C5', 2], ['G4', 2], ['E4', 2], ['G4', 3], ['F4', 1], ['D4', 2],
+      // Compás 23-24 (C)
+      ['C4', 6], [null, 6]
+    ];
+
+    // Construir línea de tiempo de 144 corcheas (24 compases * 6 corcheas)
+    const TOTAL_EIGHTHS = 24 * 6;
+    const MELODY_TIMELINE = Array(TOTAL_EIGHTHS).fill(null);
+    {
+      let pos = 0;
+      for (const [noteName, dur] of SILENT_NIGHT_MELODY) {
+        if (noteName && pos < TOTAL_EIGHTHS) {
+          MELODY_TIMELINE[pos] = { note: noteName, dur };
+        }
+        pos += dur;
+      }
+    }
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      audioCtx = new AudioContextClass();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = musicEnabled ? 0.24 : 0.0001;
+      masterGain.connect(audioCtx.destination);
+    }
+
+    // Timbre dulce tipo celesta / caja de música (senoidal + armónico suave)
+    function playCelestaNote(freq, startTime, duration, volume = 0.22) {
+      if (!audioCtx || !masterGain || !freq) return;
+
+      const oscMain = audioCtx.createOscillator();
+      const gainMain = audioCtx.createGain();
+      oscMain.type = 'sine';
+      oscMain.frequency.setValueAtTime(freq, startTime);
+
+      gainMain.gain.setValueAtTime(0.0001, startTime);
+      gainMain.gain.linearRampToValueAtTime(volume, startTime + 0.025);
+      gainMain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.25);
+
+      oscMain.connect(gainMain);
+      gainMain.connect(masterGain);
+      oscMain.start(startTime);
+      oscMain.stop(startTime + duration + 0.3);
+
+      // Armónico cristalino a la octava superior muy suave
+      const oscHarm = audioCtx.createOscillator();
+      const gainHarm = audioCtx.createGain();
+      oscHarm.type = 'triangle';
+      oscHarm.frequency.setValueAtTime(freq * 2, startTime);
+
+      gainHarm.gain.setValueAtTime(0.0001, startTime);
+      gainHarm.gain.linearRampToValueAtTime(volume * 0.16, startTime + 0.015);
+      gainHarm.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(duration, 0.7));
+
+      oscHarm.connect(gainHarm);
+      gainHarm.connect(masterGain);
+      oscHarm.start(startTime);
+      oscHarm.stop(startTime + Math.min(duration, 0.7) + 0.05);
+    }
+
+    // Timbre cálido de arpa para el acompañamiento arpegiado
+    function playHarpNote(freq, startTime, duration = 1.15, volume = 0.085) {
+      if (!audioCtx || !masterGain || !freq) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(volume, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    }
+
+    function scheduleNextEighth() {
+      if (!audioCtx || !musicStarted) return;
+      const now = audioCtx.currentTime;
+
+      if (musicEnabled) {
+        // 1. Melodía de "Noche de Paz"
+        const melEvent = MELODY_TIMELINE[currentEighth];
+        if (melEvent) {
+          const noteDur = melEvent.dur * EIGHTH_DURATION;
+          playCelestaNote(NOTE[melEvent.note], now, noteDur, 0.22);
+        }
+
+        // 2. Acompañamiento arpegiado de arpa sincronizado con el compás
+        const barIndex = Math.floor(currentEighth / 6);
+        const beatInBar = currentEighth % 6;
+        const chordName = BAR_CHORDS[barIndex];
+        const harpNote = HARP_PATTERNS[chordName][beatInBar];
+        if (harpNote) {
+          const harpVol = beatInBar === 0 ? 0.1 : 0.068;
+          playHarpNote(NOTE[harpNote], now + 0.01, 1.2, harpVol);
+        }
+      }
+
+      currentEighth = (currentEighth + 1) % TOTAL_EIGHTHS;
+      loopTimer = setTimeout(scheduleNextEighth, EIGHTH_DURATION * 1000);
+    }
+
+    function ensureMusicStarted() {
+      if (!musicEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (!musicStarted) {
+        musicStarted = true;
+        scheduleNextEighth();
+      }
+    }
+
+    // Campanilla suave en Do mayor al encontrar un personaje
+    function playFoundChime() {
+      initAudio();
+      if (!audioCtx || !musicEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      playCelestaNote(NOTE.C5, now, 0.5, 0.2);
+      playCelestaNote(NOTE.E5, now + 0.08, 0.6, 0.22);
+      playCelestaNote(NOTE.G5, now + 0.16, 0.8, 0.2);
+    }
+
+    // Acorde festivo en Do mayor al completar los 13 personajes
+    function playVictoryFanfare() {
+      initAudio();
+      if (!audioCtx || !musicEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const notes = [NOTE.C4, NOTE.E4, NOTE.G4, NOTE.C5, NOTE.E5, NOTE.G5];
+      notes.forEach((f, idx) => {
+        playCelestaNote(f, now + idx * 0.1, 1.7, 0.2);
+      });
+    }
+
+    function updateMusicButton() {
+      musicToggleEl.textContent = musicEnabled
+        ? '🎵 Música: Noche de Paz'
+        : '🔇 Música: Silenciada';
+      musicToggleEl.setAttribute('aria-pressed', String(musicEnabled));
+    }
+
+    musicToggleEl.addEventListener('click', () => {
+      musicEnabled = !musicEnabled;
+      updateMusicButton();
+
+      if (musicEnabled) {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(0.24, audioCtx.currentTime, 0.08);
+        }
+        if (!musicStarted) {
+          musicStarted = true;
+          scheduleNextEighth();
+        }
+      } else if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+      }
+    });
+
+    // Arrancar la música automáticamente con la primera interacción del usuario
+    window.addEventListener('pointerdown', ensureMusicStarted, { once: true });
+
+    /* =========================================================================
+       9. INICIALIZACIÓN
+       ========================================================================= */
+    createBackgroundStars();
+    updateMusicButton();
+    board = generateGuaranteedBoard();
+    renderBoard();
+    renderBadgesRibbon();
+    updateCounter();
+  </script>
+</body>
+</html>
